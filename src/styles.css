@@ -1,0 +1,26 @@
+:root {
+  --primary: #7C3AED;
+  --secondary: #4C1D95;
+  --accent: #06B6D4;
+  --bg: #F8FAFC;
+  --text: #1F2937;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  border: none;
+}
+
+.btn-primary:hover {
+  background-color: var(--secondary);
+}
+
+section {
+  padding: 60px 0;
+}

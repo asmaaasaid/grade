@@ -1,0 +1,85 @@
+<div class="container py-5">
+    <h1 class="text-center mb-5">
+        Students Dashboard
+    </h1>
+    
+    <!-- Statistics -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="card text-center p-4">
+                <h2> {{students.length}} </h2>
+                <p>Total Students</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center p-4">
+                <h2> {{getPassedStudents()}} </h2>
+                <p>Passed Students</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center p-4">
+                <h2> {{getFailedStudents()}} </h2>
+                <p>Failed Students</p>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Top Student -->
+
+    <div class="card p-4 mb-5">
+        <h3>Top Student</h3>
+        <h4> {{getTopStudent().name}} </h4>
+        <p> Grade: {{getTopStudent().grade}} </p>
+        <p> Department: {{getTopStudent().department}} </p>
+    </div>
+
+    <!-- Filter Buttons -->
+    <div class="mb-4">
+        <button class="btn btn-dark me-2" (click)="changeStatus('All')">
+            All
+        </button>
+        <button class="btn btn-success me-2" (click)="changeStatus('Passed')">
+            Passed
+        </button>
+        <button class="btn btn-danger" (click)="changeStatus('Failed')">
+            Failed
+        </button>
+    </div>
+
+    <!-- Students -->
+    <div class="row g-4">
+        @for(student of students; track student.id){
+            @if(
+             selectedStudents === "All"
+             ||
+             (selectedStudents === "Passed" && student.grade >=50) 
+             ||
+             (selectedStudents === "Failed" && student.grade < 50)
+             )
+             {
+             <div class="col-lg-4">
+            <div class="card p-4 h-100">
+                <h4> {{student.name}} </h4>
+                <p> {{student.department}} </p>
+                <!-- <p [class.text-success]="student.grade >=50" [class.text-danger]="student.grade < 50">
+                    Grade: <span> {{student.grade}} </span>
+                </p> -->
+                <div class="progress mt-4">
+                    <div class="progress-bar" [class.bg-success]="student.grade >=50"
+                         [class.bg-danger]="student.grade < 50" 
+                         [style.width.%]="student.grade">
+                        {{student.grade}}%
+                    </div>
+                </div>
+            </div>
+        </div>
+             }
+
+            
+        }
+        
+    </div>
+</div>
